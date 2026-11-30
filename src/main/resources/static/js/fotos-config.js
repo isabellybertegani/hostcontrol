@@ -1,7 +1,5 @@
 
 window.FOTOS_POUSADA = {
-
-    /* Foto grande do Início e da tela de Login */
     hero: '',
 
     quartos: {

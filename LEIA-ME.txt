@@ -1,0 +1,28 @@
+HOSTCONTROL - Sistema de gestão de pousada
+
+INTEGRANTES DO GRUPO
+- Mariana Santos
+- Isabelly Bertegani
+- Lais de Souza
+
+COMO EXECUTAR
+1. Ter instalados: Java 21, MySQL 8 e NetBeans (ou outra IDE com Maven).
+2. Criar a variável de ambiente DB_PASSWORD com a senha do usuário "root"
+   do MySQL do computador onde o sistema vai rodar.
+   (Windows: pesquisar "variáveis de ambiente", criar em "Variáveis de usuário".
+   Depois, fechar e abrir a IDE de novo.)
+3. Abrir a pasta "hostcontrol" como projeto Maven e executar (Run).
+   O banco "hostcontrol" e as tabelas são criados automaticamente.
+   Se preferir, importe antes o arquivo hostcontrol.sql.
+4. Acessar http://localhost:8080
+
+USUÁRIOS (criados na primeira execução)
+- Administrador: usuário "admin"    senha "trocar@123"
+- Recepção:      usuário "recepcao" senha "recepcao@123"
+(Essas são as senhas padrão. Podem ser trocadas definindo as variáveis
+ADMIN_PASSWORD e RECEPCAO_PASSWORD antes da primeira execução.)
+
+SEGURANÇA IMPLEMENTADA
+Login obrigatório (Spring Security), perfis ADMIN e USER, senhas com
+hash BCrypt, proteção CSRF, sessão segura, CSP, páginas de erro sem
+detalhes técnicos e senhas fora do código (variáveis de ambiente).
