@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reservas - HostControl')}"></head>
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('reservas')}"></aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <h1 th:text="${reserva.id == null ? 'Nova Reserva' : 'Editar Reserva'}">Nova Reserva</h1>
+                <p>Preencha as informações da reserva.</p>
+            </div>
+        </header>
+
+        <form class="form-card" th:action="@{/reservas/salvar}" method="post">
+
+            <div class="alert alert-error" role="alert" th:if="${erro}" th:text="${erro}"></div>
+
+            <input type="hidden" name="reservaId" th:value="${reserva.id}">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="hospedeId">Hóspede</label>
+                    <select id="hospedeId" name="hospedeId" required>
+                        <option value="">Selecione um hóspede</option>
+                        <option th:each="hospede : ${hospedes}"
+                                th:value="${hospede.id}"
+                                th:text="${hospede.nome}"
+                                th:selected="${hospede.id == hospedeId}">Nome do hóspede</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="quartoId">Quarto</label>
+                    <select id="quartoId" name="quartoId" required>
+                        <option value="">Selecione um quarto</option>
+                        <option th:each="quarto : ${quartos}"
+                                th:value="${quarto.id}"
+                                th:text="${quarto.numero + ' - ' + quarto.tipo}"
+                                th:selected="${quarto.id == quartoId}">Número do quarto</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="dataEntrada">Data de entrada</label>
+                    <input type="date" id="dataEntrada" name="dataEntrada"
+                           th:value="${reserva.dataEntrada}"
+                           min="2000-01-01" max="2100-12-31" required>
+                </div>
+
+                <div class="field">
+                    <label for="dataSaida">Data de saída</label>
+                    <input type="date" id="dataSaida" name="dataSaida"
+                           th:value="${reserva.dataSaida}"
+                           min="2000-01-01" max="2100-12-31" required>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">Salvar reserva</button>
+                <a th:href="@{/reservas}" class="btn btn-outline">Voltar para a lista</a>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+</body>
+</html>

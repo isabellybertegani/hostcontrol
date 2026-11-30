@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reservas - HostControl')}"></head>
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('reservas')}"></aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <h1>Reservas</h1>
+                <p>Consulte e gerencie as reservas da pousada.</p>
+            </div>
+            <a th:href="@{/reservas/novo}" class="btn">+ Nova reserva</a>
+        </header>
+
+        <section class="panel">
+
+            <div class="panel-toolbar">
+                <input type="search" class="search" placeholder="Buscar por hóspede, quarto ou status..."
+                       aria-label="Buscar reservas" data-filter-input="#tabela-reservas">
+                <span class="muted"
+                      th:text="${#lists.size(reservas) == 1} ? '1 registro' : |${#lists.size(reservas)} registros|">0 registros</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="tabela" id="tabela-reservas">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Hóspede</th>
+                            <th>Quarto</th>
+                            <th>Entrada</th>
+                            <th>Saída</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="reserva : ${reservas}">
+                            <td class="id" th:text="${reserva.id}"></td>
+                            <td class="strong" th:text="${reserva.hospede.nome}"></td>
+                            <td th:text="${reserva.quarto.numero}"></td>
+                            <td class="nowrap" th:text="${#temporals.format(reserva.dataEntrada, 'dd/MM/yyyy')}"></td>
+                            <td class="nowrap" th:text="${#temporals.format(reserva.dataSaida, 'dd/MM/yyyy')}"></td>
+                            <td><span th:replace="~{fragments/layout :: status(${reserva.status})}"></span></td>
+                            <td>
+                                <div class="actions">
+                                    <a th:href="@{/reservas/editar/{id}(id=${reserva.id})}"
+                                       class="btn btn-outline btn-sm">Editar</a>
+
+                                    <form th:if="${reserva.status != 'Cancelada'}"
+                                          th:action="@{/reservas/cancelar/{id}(id=${reserva.id})}"
+                                          method="post"
+                                          data-confirm="Deseja realmente cancelar esta reserva?">
+                                        <button type="submit" class="btn btn-danger btn-sm">Cancelar</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="empty-row" th:if="${#lists.isEmpty(reservas)}">
+                            <td colspan="7">Nenhuma reserva cadastrada.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="no-results" hidden>Nenhuma reserva encontrada para essa busca.</p>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

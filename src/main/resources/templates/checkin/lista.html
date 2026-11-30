@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Check-in - HostControl')}"></head>
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('checkin')}"></aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <h1>Check-in</h1>
+                <p>Registro de entrada dos hóspedes da pousada.</p>
+            </div>
+            <a th:href="@{/checkin/historico}" class="btn btn-outline">Ver histórico de check-in</a>
+        </header>
+
+        <h2 class="section-title">Reservas aguardando entrada</h2>
+
+        <section class="panel">
+            <div class="table-wrapper">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Hóspede</th>
+                            <th>Quarto</th>
+                            <th>Data de entrada</th>
+                            <th>Data de saída</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="reserva : ${reservas}">
+                            <td class="strong" th:text="${reserva.hospede.nome}"></td>
+                            <td th:text="${reserva.quarto.numero}"></td>
+                            <td class="nowrap" th:text="${#temporals.format(reserva.dataEntrada, 'dd/MM/yyyy')}"></td>
+                            <td class="nowrap" th:text="${#temporals.format(reserva.dataSaida, 'dd/MM/yyyy')}"></td>
+                            <td>
+                                <form th:action="@{/checkin/{id}(id=${reserva.id})}" method="post">
+                                    <button type="submit" class="btn btn-success btn-sm">Realizar check-in</button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <tr class="empty-row" th:if="${#lists.isEmpty(reservas)}">
+                            <td colspan="5">Nenhuma reserva aguardando check-in.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

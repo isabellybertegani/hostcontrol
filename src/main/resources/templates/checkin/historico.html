@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Histórico de Check-in - HostControl')}"></head>
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('checkin')}"></aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <h1>Histórico de Check-in</h1>
+                <p>Consulte todas as entradas já registradas na pousada.</p>
+            </div>
+            <a th:href="@{/checkin}" class="btn btn-outline">← Voltar ao check-in</a>
+        </header>
+
+        <section class="panel">
+            <div class="table-wrapper">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th>Hóspede</th>
+                            <th>Quarto</th>
+                            <th>Entrada prevista</th>
+                            <th>Entrada realizada</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="reserva : ${reservas}">
+                            <td class="strong" th:text="${reserva.hospede.nome}"></td>
+                            <td th:text="${reserva.quarto.numero}"></td>
+                            <td class="nowrap" th:text="${#temporals.format(reserva.dataEntrada, 'dd/MM/yyyy')}"></td>
+                            <td class="nowrap" th:text="${#temporals.format(reserva.dataHoraCheckin, 'dd/MM/yyyy HH:mm')}"></td>
+                            <td><span th:replace="~{fragments/layout :: status(${reserva.status})}"></span></td>
+                        </tr>
+
+                        <tr class="empty-row" th:if="${#lists.isEmpty(reservas)}">
+                            <td colspan="5">Nenhum check-in registrado até o momento.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

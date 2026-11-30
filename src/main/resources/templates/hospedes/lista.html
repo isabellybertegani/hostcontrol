@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Hóspedes - HostControl')}"></head>
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('hospedes')}"></aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <h1>Hóspedes</h1>
+                <p>Consulte e gerencie os hóspedes da pousada.</p>
+            </div>
+            <a th:href="@{/hospedes/novo}" class="btn">+ Novo hóspede</a>
+        </header>
+
+        <section class="panel">
+
+            <div class="panel-toolbar">
+                <input type="search" class="search" placeholder="Buscar por nome, CPF ou e-mail..."
+                       aria-label="Buscar hóspedes" data-filter-input="#tabela-hospedes">
+                <span class="muted"
+                      th:text="${#lists.size(hospedes) == 1} ? '1 registro' : |${#lists.size(hospedes)} registros|">0 registros</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="tabela" id="tabela-hospedes">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Telefone</th>
+                            <th>E-mail</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="hospede : ${hospedes}">
+                            <td class="id" th:text="${hospede.id}"></td>
+                            <td class="strong" th:text="${hospede.nome}"></td>
+                            <td class="nowrap" th:text="${hospede.cpf}"></td>
+                            <td class="nowrap" th:text="${hospede.telefone} ?: '—'"></td>
+                            <td th:text="${hospede.email} ?: '—'"></td>
+                            <td>
+                                <div class="actions">
+                                    <a th:href="@{/hospedes/editar/{id}(id=${hospede.id})}"
+                                       class="btn btn-outline btn-sm">Editar</a>
+
+                                    <form sec:authorize="hasRole('ADMIN')"
+                                          th:action="@{/hospedes/excluir/{id}(id=${hospede.id})}"
+                                          method="post"
+                                          data-confirm="Deseja realmente excluir este hóspede? Essa ação não pode ser desfeita.">
+                                        <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="empty-row" th:if="${#lists.isEmpty(hospedes)}">
+                            <td colspan="6">Nenhum hóspede cadastrado.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="no-results" hidden>Nenhum hóspede encontrado para essa busca.</p>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

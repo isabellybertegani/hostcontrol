@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('HostControl - Gestão de Pousada')}"></head>
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('inicio')}"></aside>
+
+    <main class="content">
+
+        <header class="hero">
+            <div>
+                <h1>Bem-vindo ao HostControl!</h1>
+                <p>Gerencie sua pousada de forma simples e organizada.</p>
+            </div>
+            <span class="topbar-date hero-date" id="data-hoje"></span>
+        </header>
+
+        <h2 class="section-title">Visão geral</h2>
+
+        <section class="stats">
+
+            <a th:href="@{/hospedes}" class="stat-card">
+                <div class="stat-icon icon-blue">👥</div>
+                <div class="stat-body">
+                    <span class="stat-label">Hóspedes</span>
+                    <strong class="stat-value" th:text="${totalHospedes}">0</strong>
+                    <span class="stat-link">Ver hóspedes →</span>
+                </div>
+            </a>
+
+            <a th:href="@{/quartos}" class="stat-card">
+                <div class="stat-icon icon-green">🛏️</div>
+                <div class="stat-body">
+                    <span class="stat-label">Quartos livres</span>
+                    <strong class="stat-value" th:text="${quartosDisponiveis}">0</strong>
+                    <span class="stat-link">Ver quartos →</span>
+                </div>
+            </a>
+
+            <a th:href="@{/quartos}" class="stat-card">
+                <div class="stat-icon icon-amber">🏨</div>
+                <div class="stat-body">
+                    <span class="stat-label">Quartos ocupados</span>
+                    <strong class="stat-value" th:text="${quartosOcupados}">0</strong>
+                    <span class="stat-link">Ver quartos →</span>
+                </div>
+            </a>
+
+            <a th:href="@{/reservas}" class="stat-card">
+                <div class="stat-icon icon-purple">📅</div>
+                <div class="stat-body">
+                    <span class="stat-label">Reservas ativas</span>
+                    <strong class="stat-value" th:text="${reservasAtivas}">0</strong>
+                    <span class="stat-link">Ver reservas →</span>
+                </div>
+            </a>
+
+        </section>
+
+        <h2 class="section-title">Operação da pousada</h2>
+
+        <section class="stats stats-3">
+
+            <a th:href="@{/checkin}" class="stat-card">
+                <div class="stat-icon icon-green">🔑</div>
+                <div class="stat-body">
+                    <span class="stat-text">Check-in</span>
+                    <span class="stat-desc">Registro de entrada dos hóspedes</span>
+                    <span class="stat-link">Acessar →</span>
+                </div>
+            </a>
+
+            <a th:href="@{/checkout}" class="stat-card">
+                <div class="stat-icon icon-red">🚪</div>
+                <div class="stat-body">
+                    <span class="stat-text">Check-out</span>
+                    <span class="stat-desc">Registro de saída dos hóspedes</span>
+                    <span class="stat-link">Acessar →</span>
+                </div>
+            </a>
+
+            <a th:href="@{/reservas/novo}" class="stat-card">
+                <div class="stat-icon icon-blue">➕</div>
+                <div class="stat-body">
+                    <span class="stat-text">Nova reserva</span>
+                    <span class="stat-desc">Cadastre uma reserva rapidamente</span>
+                    <span class="stat-link">Criar →</span>
+                </div>
+            </a>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

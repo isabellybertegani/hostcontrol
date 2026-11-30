@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<!-- Cabeçalho comum a todas as páginas: uso -> th:replace="~{fragments/layout :: head('Título')}" -->
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Segurança (OWASP A05): só carrega recursos do próprio site, sem scripts de terceiros -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';img-src 'self' data: https://images.unsplash.com https://images.pexels.com style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+    <meta name="referrer" content="same-origin">
+    <title th:text="${titulo}">HostControl</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏨%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/fotos-config.js}" defer></script>
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+
+<body>
+
+<!-- Menu lateral: uso -> th:replace="~{fragments/layout :: sidebar('hospedes')}" -->
+<aside class="sidebar" th:fragment="sidebar(ativo)">
+    <div class="brand">
+        <div class="brand-icon">🏨</div>
+        <div>
+            <h2 class="logo">HostControl</h2>
+            <p class="subtitle">Gestão de Pousada</p>
+        </div>
+    </div>
+
+    <nav aria-label="Menu principal">
+        <a th:href="@{/}" th:classappend="${ativo == 'inicio'} ? 'active'"
+           th:attr="aria-current=${ativo == 'inicio'} ? 'page'"><span class="ico">🏠</span>Início</a>
+        <a th:href="@{/hospedes}" th:classappend="${ativo == 'hospedes'} ? 'active'"
+           th:attr="aria-current=${ativo == 'hospedes'} ? 'page'"><span class="ico">👥</span>Hóspedes</a>
+        <a th:href="@{/quartos}" th:classappend="${ativo == 'quartos'} ? 'active'"
+           th:attr="aria-current=${ativo == 'quartos'} ? 'page'"><span class="ico">🛏️</span>Quartos</a>
+        <a th:href="@{/reservas}" th:classappend="${ativo == 'reservas'} ? 'active'"
+           th:attr="aria-current=${ativo == 'reservas'} ? 'page'"><span class="ico">📅</span>Reservas</a>
+        <a th:href="@{/checkin}" th:classappend="${ativo == 'checkin'} ? 'active'"
+           th:attr="aria-current=${ativo == 'checkin'} ? 'page'"><span class="ico">🔑</span>Check-in</a>
+        <a th:href="@{/checkout}" th:classappend="${ativo == 'checkout'} ? 'active'"
+           th:attr="aria-current=${ativo == 'checkout'} ? 'page'"><span class="ico">🚪</span>Check-out</a>
+    </nav>
+
+    <!-- Só aparece com Spring Security ativo. O nome vai por sec:authentication (com escape) -->
+    <div class="user-box" sec:authorize="isAuthenticated()">
+        <div class="user-avatar">👤</div>
+        <div class="user-info">
+            <strong sec:authentication="name">usuário</strong>
+            <span sec:authorize="hasRole('ADMIN')">Administrador</span>
+            <span sec:authorize="!hasRole('ADMIN')">Recepção</span>
+        </div>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="btn-logout">Sair</button>
+        </form>
+    </div>
+
+    <p class="sidebar-footer">HostControl &copy; 2026</p>
+</aside>
+
+<!-- Selo de status colorido: uso -> th:replace="~{fragments/layout :: status(${reserva.status})}" -->
+<span class="badge" th:fragment="status(valor)" th:text="${valor}"
+      th:classappend="${valor == 'Disponível' or valor == 'Concluída'} ? 'badge-success'
+                    : (${valor == 'Confirmada'} ? 'badge-info'
+                    : (${valor == 'Em andamento' or valor == 'Ocupado'} ? 'badge-warning'
+                    : (${valor == 'Cancelada'} ? 'badge-danger' : 'badge-neutral')))">Status</span>
+
+</body>
+</html>

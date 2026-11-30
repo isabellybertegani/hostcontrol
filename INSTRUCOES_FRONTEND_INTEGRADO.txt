@@ -1,0 +1,47 @@
+# HOSTCONTROL — DOCUMENTAÇÃO DE INTEGRAÇÃO FRONT-END
+
+## 1. Integração realizada
+
+Foi realizada a integração do front-end ao projeto HostControl, mantendo a estrutura e os arquivos originais do sistema.
+
+As alterações incluíram:
+
+- Organização dos arquivos HTML em `src/main/resources/templates`.
+- Inclusão dos arquivos CSS, JavaScript e imagens em `src/main/resources/static`.
+- Preservação das classes Java, entidades, repositórios, controllers, banco de dados SQL e configurações do projeto.
+
+## 2. Tecnologias utilizadas
+
+- Java
+- Spring Boot
+- Maven
+- MySQL
+- HTML
+- CSS
+- JavaScript
+- Thymeleaf
+
+## 3. Estado atual da autenticação e segurança
+
+A interface de login está presente no projeto, porém a autenticação de usuários e o controle de permissões ADMIN/USER ainda não foram implementados.
+
+O Spring Security ainda precisa ser configurado para garantir o funcionamento do login e das permissões de acesso.
+
+Portanto, o sistema ainda não possui proteção de acesso por autenticação.
+
+## 4. Como executar o projeto
+
+1. Extraia a pasta do projeto HostControl.
+2. Abra o projeto em uma IDE compatível com Maven, como NetBeans ou IntelliJ IDEA.
+3. Verifique se o MySQL está em execução e se o banco de dados `hostcontrol` está configurado.
+4. Execute a aplicação Spring Boot.
+5. Acesse pelo navegador:
+
+`http://localhost:8080`
+
+## 5. Melhorias pendentes
+
+- Implementação do Spring Security.
+- Configuração da autenticação de usuários.
+- Implementação dos níveis de acesso ADMIN e USER.
+- Validação das permissões nas páginas e funcionalidades do sistema.

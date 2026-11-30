@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Quartos - HostControl')}"></head>
+<body>
+
+<div class="container">
+
+    <aside th:replace="~{fragments/layout :: sidebar('quartos')}"></aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <h1>Quartos</h1>
+                <p>Conheça e gerencie os quartos da pousada.</p>
+            </div>
+            <a th:href="@{/quartos/novo}" class="btn">+ Novo quarto</a>
+        </header>
+
+        <div class="toolbar-bar">
+            <input type="search" class="search" placeholder="Buscar por número ou tipo..."
+                   aria-label="Buscar quartos" data-filter-input="#grid-quartos">
+            <span class="muted"
+                  th:text="${#lists.size(quartos) == 1} ? '1 quarto' : |${#lists.size(quartos)} quartos|">0 quartos</span>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filtrar por status">
+            <button type="button" class="chip active" data-status="" aria-pressed="true">Todos</button>
+            <button type="button" class="chip" data-status="Disponível" aria-pressed="false">Disponíveis</button>
+            <button type="button" class="chip" data-status="Ocupado" aria-pressed="false">Ocupados</button>
+            <button type="button" class="chip" data-status="Manutenção" aria-pressed="false">Em manutenção</button>
+        </div>
+
+        <section class="room-grid" id="grid-quartos">
+
+            <article class="room-card filter-item" th:each="quarto : ${quartos}"
+                     th:attr="data-status=${quarto.status}">
+
+                <div class="room-photo" th:attr="data-tipo=${quarto.tipo},data-base=@{/img/quartos/}">
+                    <span class="room-fallback" aria-hidden="true">🛏️</span>
+                    <div class="room-badge">
+                        <span th:replace="~{fragments/layout :: status(${quarto.status})}"></span>
+                    </div>
+                </div>
+
+                <div class="room-body">
+                    <span class="room-type" th:text="${quarto.tipo}">Tipo</span>
+                    <h3 class="room-title" th:text="|Quarto ${quarto.numero}|">Quarto 101</h3>
+                    <p class="room-meta"
+                       th:text="${quarto.capacidade == 1} ? '👤 1 pessoa' : |👥 ${quarto.capacidade} pessoas|">👥 2 pessoas</p>
+                    <p class="room-price">
+                        <strong th:text="'R$ ' + ${#numbers.formatDecimal(quarto.valorDiaria, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong>
+                        / diária
+                    </p>
+
+                    <div class="room-footer">
+                        <div class="actions">
+                            <a th:href="@{/quartos/editar/{id}(id=${quarto.id})}"
+                               class="btn btn-outline btn-sm">Editar</a>
+
+                            <form sec:authorize="hasRole('ADMIN')"
+                                  th:action="@{/quartos/excluir/{id}(id=${quarto.id})}"
+                                  method="post"
+                                  data-confirm="Deseja realmente excluir este quarto? Essa ação não pode ser desfeita.">
+                                <button type="submit" class="btn btn-danger btn-sm">Excluir</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <p class="empty-state" th:if="${#lists.isEmpty(quartos)}">Nenhum quarto cadastrado ainda.</p>
+        <p class="empty-state no-results" hidden>Nenhum quarto encontrado para esse filtro.</p>
+
+    </main>
+</div>
+
+</body>
+</html>

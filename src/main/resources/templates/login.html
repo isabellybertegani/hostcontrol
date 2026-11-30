@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Entrar - HostControl')}"></head>
+<body>
+
+<div class="login-page">
+
+    <section class="login-hero">
+        <div class="brand-icon">🏨</div>
+        <h1>HostControl</h1>
+        <p>Gestão de pousada com praticidade: reservas, check-in e check-out em um só lugar.</p>
+    </section>
+
+    <main class="login-panel">
+        <div class="login-card">
+            <h2>Acesse sua conta</h2>
+            <p class="sub">Entre com seu usuário e senha para continuar.</p>
+
+            <!-- Mensagem genérica: não revela se o usuário existe (OWASP A07) -->
+            <div class="alert alert-error" role="alert" th:if="${param.error}">Usuário ou senha inválidos.</div>
+            <div class="alert alert-success" role="status" th:if="${param.logout}">Você saiu com segurança.</div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="field">
+                    <label for="username">Usuário</label>
+                    <input type="text" id="username" name="username" autocomplete="username"
+                           maxlength="50" autofocus required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password"
+                           autocomplete="current-password" maxlength="100" required>
+                </div>
+
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
