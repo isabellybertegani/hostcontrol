@@ -23,7 +23,8 @@ As alterações incluíram:
 
 ## 3. Estado atual da autenticação e segurança
 
-O sistema possui uma interface de login integrada ao Spring Security, com autenticação de usuários por meio de nome de usuário e senha. Também foram implementados os perfis ADMIN e USER, com controle de acesso às funcionalidades do sistema, incluindo permissões específicas para determinadas operações.
+O sistema possui uma interface de login integrada ao Spring Security, com autenticação de usuários por meio de nome de usuário e senha.
+Também foram implementados os perfis ADMIN e USER, com controle de acesso às funcionalidades do sistema, incluindo permissões específicas para determinadas operações.
 
 ## 4. Como executar o projeto
 
