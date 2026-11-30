@@ -23,11 +23,7 @@ As alterações incluíram:
 
 ## 3. Estado atual da autenticação e segurança
 
-A interface de login está presente no projeto, porém a autenticação de usuários e o controle de permissões ADMIN/USER ainda não foram implementados.
-
-O Spring Security ainda precisa ser configurado para garantir o funcionamento do login e das permissões de acesso.
-
-Portanto, o sistema ainda não possui proteção de acesso por autenticação.
+O sistema possui uma interface de login integrada ao Spring Security, com autenticação de usuários por meio de nome de usuário e senha. Também foram implementados os perfis ADMIN e USER, com controle de acesso às funcionalidades do sistema, incluindo permissões específicas para determinadas operações.
 
 ## 4. Como executar o projeto
 
