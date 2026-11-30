@@ -35,10 +35,3 @@ Também foram implementados os perfis ADMIN e USER, com controle de acesso às f
 5. Acesse pelo navegador:
 
 `http://localhost:8080`
-
-## 5. Melhorias pendentes
-
-- Implementação do Spring Security.
-- Configuração da autenticação de usuários.
-- Implementação dos níveis de acesso ADMIN e USER.
-- Validação das permissões nas páginas e funcionalidades do sistema.
